@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+body { background: #7aa9bd; }
+.journal { position: absolute; left: 28px; top: 24px; width: 390px; height: 664px; padding: 24px 24px 20px; color: #2d362f; background: linear-gradient(145deg, #eee2c5, #d8c8a3 58%, #c9b58d); border: 1px solid #b29f78; border-radius: 7px; transform: rotate(-1.2deg); box-shadow: 0 20px 40px rgba(39,42,31,.32), inset 0 0 0 4px rgba(255,249,230,.25); }
+.journal:before { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(100,84,53,.32); border-radius: 3px; pointer-events: none; }
+.journal:after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: repeating-linear-gradient(180deg, rgba(67,54,35,.22) 0 1px, transparent 1px 9px); border-radius: 7px 0 0 7px; }
+.kicker { font-size: 9px; letter-spacing: 2.1px; color: #6f634d; }
+.head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid rgba(73,66,48,.38); padding-bottom: 11px; margin-top: 8px; }
+.head h1 { margin: 0; font: 600 26px/1 Georgia, serif; letter-spacing: -.7px; color: #2d382f; }
+.head span { font: 11px/1 "Segoe UI", sans-serif; color: #6e654f; }
+.big { margin-top: 17px; font: 300 49px/0.95 "Segoe UI", sans-serif; letter-spacing: -1.8px; color: #1f332d; }
+.big small { font: 14px "Segoe UI", sans-serif; letter-spacing: 0; color: #6e654f; margin-left: 5px; }
+.under { margin-top: 4px; font-size: 11px; color: #756a55; }
+.rule { height: 3px; margin-top: 14px; border-radius: 99px; background: rgba(89,111,88,.2); }
+.rule i { display: block; width: 35%; height: 100%; border-radius: inherit; background: #4d8a78; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 18px; margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(73,66,48,.25); }
+.grid label { display: block; font-size: 9px; letter-spacing: 1.2px; color: #80745e; }
+.grid b { display: block; margin-top: 3px; font-size: 15px; color: #33443a; font-weight: 600; }
+.tabs { display: flex; gap: 17px; margin-top: 14px; font-size: 10px; letter-spacing: .6px; color: #82765f; }
+.tabs b { color: #2f544b; border-bottom: 2px solid #668d72; padding-bottom: 4px; }
+.section { margin-top: 17px; display: flex; justify-content: space-between; align-items: baseline; }
+.section h2 { margin: 0; font: 600 13px/1 Georgia, serif; color: #31463c; letter-spacing: .2px; }
+.section span { font-size: 9px; color: #83745a; }
+.list { margin: 9px 0 0; padding: 0; list-style: none; }
+.list li { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px dotted rgba(82,74,51,.28); font-size: 11px; color: #4a4c3d; }
+.dot { width: 17px; height: 17px; flex: 0 0 17px; border: 1px solid #8f876c; border-radius: 50%; position: relative; }
+.dot:after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #b69557; opacity: .5; }
+.list b { font-weight: 600; color: #34473b; }
+.list em { margin-left: auto; font-style: normal; font-size: 9px; color: #81735a; white-space: nowrap; }
+.mapwrap { position: absolute; left: 24px; right: 24px; bottom: 21px; height: 128px; display: flex; gap: 15px; align-items: flex-end; }
+.map { width: 128px; height: 128px; flex: 0 0 128px; border-radius: 50%; border: 1px solid #948765; background: radial-gradient(circle at 50% 45%, rgba(101,144,129,.18), transparent 36%), repeating-radial-gradient(ellipse at 50% 50%, transparent 0 18px, rgba(86,104,80,.22) 19px 20px); position: relative; overflow: hidden; }
+.map:before { content: ""; position: absolute; left: 17px; right: 17px; top: 49px; height: 24px; border: 1px solid #6d927e; border-radius: 50% 50% 42% 42%; transform: rotate(-14deg); }
+.map:after { content: "+"; position: absolute; left: 58px; top: 49px; color: #8c6945; font: 20px/1 Georgia, serif; }
+.mapnote { padding-bottom: 7px; }
+.mapnote b { display: block; font: 600 12px/1.2 Georgia, serif; color: #334b3f; }
+.mapnote span { display: block; margin-top: 5px; font-size: 10px; line-height: 1.4; color: #776c58; }
+.chips { position: absolute; right: 28px; top: 28px; display: flex; gap: 8px; }
+.chip { padding: 9px 13px; border-radius: 9px; border: 1px solid rgba(84,92,72,.28); background: rgba(239,231,207,.88); color: #354739; font-size: 11px; box-shadow: 0 8px 18px rgba(35,45,37,.16); }
+.chip b { color: #8a5e2d; font-weight: 600; }
+.event { position: absolute; right: 28px; bottom: 28px; width: 230px; padding: 13px 15px; border-radius: 8px; border: 1px solid rgba(95,84,61,.28); background: rgba(235,224,198,.9); color: #3a4035; box-shadow: 0 10px 24px rgba(39,44,34,.18); }
+.event .k { font-size: 9px; letter-spacing: 1.3px; color: #837254; }
+.event .t { margin-top: 4px; font: 600 14px/1.2 Georgia, serif; color: #355044; }
+.event .s { margin-top: 4px; font-size: 10px; color: #746a55; }
+.event .p { margin-top: 8px; height: 3px; background: rgba(80,103,83,.16); }
+.event .p i { display: block; height: 100%; width: 58%; background: #779c73; }
+.hint { left: 50%; bottom: 17px; color: rgba(248,246,233,.86); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="scene"><div class="sun"></div><div class="hill"></div><div class="hill two"></div><div class="water"></div><div class="shore"></div><div class="pipe"></div><div class="tree a"></div><div class="tree b"></div><div class="tree c"></div><div class="grain"></div></div>
+<div class="crosshair"></div>
+<aside class="journal">
+  <div class="kicker">ПОЛЕВОЙ ЖУРНАЛ · 12 / 50</div>
+  <div class="head"><h1>Каменный<br>карьер</h1><span>сектор<br>«Берег»</span></div>
+  <div class="big">5 902<small>л</small></div>
+  <div class="under">осталось до дна · глубина 5,1 м</div>
+  <div class="rule"><i></i></div>
+  <div class="grid">
+    <div><label>МОНЕТЫ</label><b>1 154</b></div>
+    <div><label>ВЕДРО</label><b>204 / 204</b></div>
+    <div><label>НАХОДКИ</label><b>0 / 6</b></div>
+    <div><label>ЗАКАЗ ГОРОДА</label><b>4 859 л</b></div>
+  </div>
+  <div class="tabs"><b>СВОДКА</b><span>НАХОДКИ</span><span>КОНТРАКТЫ</span></div>
+  <div class="section"><h2>Ближайшие находки</h2><span>0 / 6 поднято</span></div>
+  <ul class="list">
+    <li><i class="dot"></i><span><b>Старый компас</b><br>на глубине 3,4 м</span><em>виден</em></li>
+    <li><i class="dot"></i><span><b>Монеты в иле</b><br>на глубине 4,1 м</span><em>скрыт</em></li>
+    <li><i class="dot"></i><span><b>Затонувший ящик</b><br>на глубине 5,0 м</span><em>скрыт</em></li>
+  </ul>
+  <div class="mapwrap"><div class="map"></div><div class="mapnote"><b>Карта дна</b><span>До следующей<br>находки: 0,8 м</span></div></div>
+</aside>
+<div class="chips"><div class="chip">Монеты <b>1 154</b></div><div class="chip">Ведро <b>204 / 204</b></div></div>
+<div class="event"><div class="k">СОБЫТИЕ БЕРЕГА</div><div class="t">Оттепель · 33 с</div><div class="s">Вода прибывает быстрее на 21%</div><div class="p"><i></i></div></div>
+<div class="hint">WASD — ходьба · ЛКМ — черпать · E — труба · R — древо</div>
+</body>
+</html>

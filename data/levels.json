@@ -1,0 +1,454 @@
+{
+  "levels": [
+    {
+      "index": 1,
+      "title": "Первый пруд",
+      "subtitle": "Тёплое мелководье у дома",
+      "capacity_liters": 12000,
+      "refill_lps": 0.5,
+      "order_target": 1800,
+      "reward": 60
+    },
+    {
+      "index": 2,
+      "title": "Тихая заводь",
+      "subtitle": "Камыши и стоячая вода",
+      "capacity_liters": 14500,
+      "refill_lps": 0.6,
+      "order_target": 2200,
+      "reward": 70
+    },
+    {
+      "index": 3,
+      "title": "Старица у ивы",
+      "subtitle": "Старое русло с илистым дном",
+      "capacity_liters": 16000,
+      "refill_lps": 0.7,
+      "order_target": 2400,
+      "reward": 78
+    },
+    {
+      "index": 4,
+      "title": "Мелкий карьер",
+      "subtitle": "Песчаные стены, прозрачная вода",
+      "capacity_liters": 18500,
+      "refill_lps": 0.8,
+      "order_target": 2800,
+      "reward": 86
+    },
+    {
+      "index": 5,
+      "title": "Торфяное болото",
+      "subtitle": "Коричневая жижа и кочки",
+      "capacity_liters": 21000,
+      "refill_lps": 0.9,
+      "order_target": 3150,
+      "reward": 95
+    },
+    {
+      "index": 6,
+      "title": "Лужа у мельницы",
+      "subtitle": "Колесо буксует в грязи",
+      "capacity_liters": 22500,
+      "refill_lps": 1.0,
+      "order_target": 3400,
+      "reward": 102
+    },
+    {
+      "index": 7,
+      "title": "Затопленный двор",
+      "subtitle": "Дождь залил фундаменты",
+      "capacity_liters": 25000,
+      "refill_lps": 1.1,
+      "order_target": 3750,
+      "reward": 110
+    },
+    {
+      "index": 8,
+      "title": "Рисовый чек",
+      "subtitle": "Тёплая вода между валами",
+      "capacity_liters": 28000,
+      "refill_lps": 1.2,
+      "order_target": 4200,
+      "reward": 120
+    },
+    {
+      "index": 9,
+      "title": "Канал за огородом",
+      "subtitle": "Медленный поток с тиной",
+      "capacity_liters": 31000,
+      "refill_lps": 1.3,
+      "order_target": 4650,
+      "reward": 135
+    },
+    {
+      "index": 10,
+      "title": "Озерцо в овраге",
+      "subtitle": "Дно щедро кормит ручьями",
+      "capacity_liters": 34000,
+      "refill_lps": 1.4,
+      "order_target": 5100,
+      "reward": 148
+    },
+    {
+      "index": 11,
+      "title": "Лесное озеро",
+      "subtitle": "Сосны шумят над водой",
+      "capacity_liters": 48000,
+      "refill_lps": 1.7,
+      "order_target": 3400,
+      "reward": 175
+    },
+    {
+      "index": 12,
+      "title": "Каменный карьер",
+      "subtitle": "Глубокий и холодный срез",
+      "capacity_liters": 55000,
+      "refill_lps": 1.9,
+      "order_target": 3900,
+      "reward": 195
+    },
+    {
+      "index": 13,
+      "title": "Дельтовый рукав",
+      "subtitle": "Мутная вода и зыбкий песок",
+      "capacity_liters": 62000,
+      "refill_lps": 2.1,
+      "order_target": 4300,
+      "reward": 215
+    },
+    {
+      "index": 14,
+      "title": "Речная пойма",
+      "subtitle": "Разливы после паводка",
+      "capacity_liters": 68000,
+      "refill_lps": 2.3,
+      "order_target": 4800,
+      "reward": 235
+    },
+    {
+      "index": 15,
+      "title": "Горное озеро",
+      "subtitle": "Ледяная вода под скалами",
+      "capacity_liters": 75000,
+      "refill_lps": 2.5,
+      "order_target": 5300,
+      "reward": 258
+    },
+    {
+      "index": 16,
+      "title": "Клюквенная топь",
+      "subtitle": "Мхи впитывают каждую каплю",
+      "capacity_liters": 82000,
+      "refill_lps": 2.7,
+      "order_target": 5900,
+      "reward": 280
+    },
+    {
+      "index": 17,
+      "title": "Гончарный пруд",
+      "subtitle": "Глинистое дно не отдаёт воду",
+      "capacity_liters": 88000,
+      "refill_lps": 2.9,
+      "order_target": 6400,
+      "reward": 300
+    },
+    {
+      "index": 18,
+      "title": "Заброшенный док",
+      "subtitle": "Ржавые краны над кессоном",
+      "capacity_liters": 96000,
+      "refill_lps": 3.1,
+      "order_target": 7000,
+      "reward": 325
+    },
+    {
+      "index": 19,
+      "title": "Дренажный канал",
+      "subtitle": "Ровные бетонные берега",
+      "capacity_liters": 104000,
+      "refill_lps": 3.3,
+      "order_target": 7600,
+      "reward": 350
+    },
+    {
+      "index": 20,
+      "title": "Лесной бочаг",
+      "subtitle": "Тесно, всюду корни и тень",
+      "capacity_liters": 112000,
+      "refill_lps": 3.5,
+      "order_target": 8200,
+      "reward": 375
+    },
+    {
+      "index": 21,
+      "title": "Степной лиман",
+      "subtitle": "Ветер гонит мелкую рябь",
+      "capacity_liters": 122000,
+      "refill_lps": 3.8,
+      "order_target": 8900,
+      "reward": 405
+    },
+    {
+      "index": 22,
+      "title": "Оросительное поле",
+      "subtitle": "Ровный поток по бороздам",
+      "capacity_liters": 132000,
+      "refill_lps": 4.1,
+      "order_target": 9500,
+      "reward": 435
+    },
+    {
+      "index": 23,
+      "title": "Фермерский ставок",
+      "subtitle": "Утиный берег и тёплый ил",
+      "capacity_liters": 140000,
+      "refill_lps": 4.4,
+      "order_target": 10100,
+      "reward": 460
+    },
+    {
+      "index": 24,
+      "title": "Известняковая воронка",
+      "subtitle": "Вода уходит в трещины",
+      "capacity_liters": 150000,
+      "refill_lps": 4.8,
+      "order_target": 10800,
+      "reward": 495
+    },
+    {
+      "index": 25,
+      "title": "Приморская лагуна",
+      "subtitle": "Солёная вода и отмели",
+      "capacity_liters": 162000,
+      "refill_lps": 5.2,
+      "order_target": 11500,
+      "reward": 530
+    },
+    {
+      "index": 26,
+      "title": "Затопленный шлюз",
+      "subtitle": "Ворота держат огромный объём",
+      "capacity_liters": 210000,
+      "refill_lps": 6.8,
+      "order_target": 13000,
+      "reward": 620
+    },
+    {
+      "index": 27,
+      "title": "Городской фонтан",
+      "subtitle": "Чаша в центре площади",
+      "capacity_liters": 225000,
+      "refill_lps": 7.2,
+      "order_target": 13800,
+      "reward": 660
+    },
+    {
+      "index": 28,
+      "title": "Римские термы",
+      "subtitle": "Горячий бассейн под сводами",
+      "capacity_liters": 240000,
+      "refill_lps": 7.6,
+      "order_target": 14600,
+      "reward": 700
+    },
+    {
+      "index": 29,
+      "title": "Дворцовый бассейн",
+      "subtitle": "Мрамор и строгая геометрия",
+      "capacity_liters": 255000,
+      "refill_lps": 8.0,
+      "order_target": 15400,
+      "reward": 740
+    },
+    {
+      "index": 30,
+      "title": "Оранжерейный бассейн",
+      "subtitle": "Пар и заросли папоротника",
+      "capacity_liters": 270000,
+      "refill_lps": 8.5,
+      "order_target": 16200,
+      "reward": 785
+    },
+    {
+      "index": 31,
+      "title": "Акведук у холма",
+      "subtitle": "Каменный жёлоб на арках",
+      "capacity_liters": 285000,
+      "refill_lps": 9.0,
+      "order_target": 17000,
+      "reward": 830
+    },
+    {
+      "index": 32,
+      "title": "Шахтный зумпф",
+      "subtitle": "Тесно, темно, вода сочится",
+      "capacity_liters": 300000,
+      "refill_lps": 9.5,
+      "order_target": 17900,
+      "reward": 880
+    },
+    {
+      "index": 33,
+      "title": "Подземный резервуар",
+      "subtitle": "Бетонный бункер с насосами",
+      "capacity_liters": 315000,
+      "refill_lps": 10.0,
+      "order_target": 18800,
+      "reward": 930
+    },
+    {
+      "index": 34,
+      "title": "Тундровое озеро",
+      "subtitle": "Мерзлота не даёт воде уйти",
+      "capacity_liters": 330000,
+      "refill_lps": 10.5,
+      "order_target": 19700,
+      "reward": 980
+    },
+    {
+      "index": 35,
+      "title": "Вулканический кратер",
+      "subtitle": "Чёрные стены и тёплый пар",
+      "capacity_liters": 350000,
+      "refill_lps": 11.0,
+      "order_target": 20700,
+      "reward": 1040
+    },
+    {
+      "index": 36,
+      "title": "Соляная котловина",
+      "subtitle": "Белые берега, плотная рапа",
+      "capacity_liters": 370000,
+      "refill_lps": 11.6,
+      "order_target": 21700,
+      "reward": 1100
+    },
+    {
+      "index": 37,
+      "title": "Каньонный залив",
+      "subtitle": "Красные стены и глубокая тень",
+      "capacity_liters": 390000,
+      "refill_lps": 12.2,
+      "order_target": 22700,
+      "reward": 1160
+    },
+    {
+      "index": 38,
+      "title": "Напорный бассейн",
+      "subtitle": "Трубы, датчики и гул турбин",
+      "capacity_liters": 410000,
+      "refill_lps": 12.8,
+      "order_target": 23800,
+      "reward": 1220
+    },
+    {
+      "index": 39,
+      "title": "Ледниковая впадина",
+      "subtitle": "Бирюзовая вода, студёные ручьи",
+      "capacity_liters": 430000,
+      "refill_lps": 13.4,
+      "order_target": 24900,
+      "reward": 1290
+    },
+    {
+      "index": 40,
+      "title": "Кочковатое болото",
+      "subtitle": "Трясина держит насос",
+      "capacity_liters": 450000,
+      "refill_lps": 14.2,
+      "order_target": 26000,
+      "reward": 1360
+    },
+    {
+      "index": 41,
+      "title": "Заповедное озеро",
+      "subtitle": "Вода под охраной, всё под контролем",
+      "capacity_liters": 480000,
+      "refill_lps": 16.0,
+      "order_target": 32000,
+      "reward": 1500
+    },
+    {
+      "index": 42,
+      "title": "Плотинное водохранилище",
+      "subtitle": "Огромное зеркало у бетонной стены",
+      "capacity_liters": 520000,
+      "refill_lps": 18.0,
+      "order_target": 35000,
+      "reward": 1680
+    },
+    {
+      "index": 43,
+      "title": "Карстовый колодец",
+      "subtitle": "Бездонное горло воронки",
+      "capacity_liters": 560000,
+      "refill_lps": 20.0,
+      "order_target": 38000,
+      "reward": 1860
+    },
+    {
+      "index": 44,
+      "title": "Залив с приливом",
+      "subtitle": "Прилив возвращает всё обратно",
+      "capacity_liters": 600000,
+      "refill_lps": 22.5,
+      "order_target": 41000,
+      "reward": 2050
+    },
+    {
+      "index": 45,
+      "title": "Затопленный город",
+      "subtitle": "Купола и улицы под водой",
+      "capacity_liters": 650000,
+      "refill_lps": 25.0,
+      "order_target": 44000,
+      "reward": 2250
+    },
+    {
+      "index": 46,
+      "title": "Солёный лиман",
+      "subtitle": "Горькая вода и вязкое дно",
+      "capacity_liters": 700000,
+      "refill_lps": 28.0,
+      "order_target": 47000,
+      "reward": 2480
+    },
+    {
+      "index": 47,
+      "title": "Меловое озеро",
+      "subtitle": "Белая взвесь и слепящий свет",
+      "capacity_liters": 750000,
+      "refill_lps": 30.5,
+      "order_target": 50000,
+      "reward": 2720
+    },
+    {
+      "index": 48,
+      "title": "Артезианский бассейн",
+      "subtitle": "Вода бьёт прямо из скважины",
+      "capacity_liters": 800000,
+      "refill_lps": 33.0,
+      "order_target": 53000,
+      "reward": 2980
+    },
+    {
+      "index": 49,
+      "title": "Ледниковый фьорд",
+      "subtitle": "Глубина, холод и приливная тяга",
+      "capacity_liters": 850000,
+      "refill_lps": 36.0,
+      "order_target": 56500,
+      "reward": 3400
+    },
+    {
+      "index": 50,
+      "title": "Последняя котловина",
+      "subtitle": "Предел насосов и терпения",
+      "capacity_liters": 900000,
+      "refill_lps": 40.0,
+      "order_target": 60000,
+      "reward": 3900
+    }
+  ]
+}

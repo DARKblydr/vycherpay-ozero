@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "max_level": 99999,
+  "xp_formula": "round(100.0 * pow(level, 2.5) * pow(1.0 + level / 250.0, 2.0))",
+  "xp_per_liter": 10.0,
+  "points_per_level": 1,
+  "points_every": 10,
+  "points_per_milestone": 1,
+  "respec_free": true,
+  "respec_base_cost": 0,
+  "tree_version": 1,
+  "tree_path": "res://data/rpg_tree.json",
+  "bonus_cap_per_branch": 0.5,
+  "max_bonus_total": 1.0,
+  "description": "RPG-прогрессия «Вычерпай озеро»: опыт за каждый вычерпанный литр, 1 очко за уровень и дополнительное очко каждые 10 уровней, свободный респект. Опыт на уровень — XP(L) = round(100 * L^2.5 * (1 + L/250)^2), считается во float64; при L >= max_level опыт не начисляется. К уровню 110 набирается 119 очков, полная ветка (12 узлов, 28 рангов) стоит 54 очка, всё дерево — 216 очков и закрывается к уровню 198.",
+  "notes": {
+    "xp_types": "уровень хранить как int [1, max_level], опыт — float64; XP(99999) ≈ 5.0e19 выходит за int64, поэтому приведение к int до клампа недопустимо",
+    "bonus_application": "бонусы не сохраняются, а пересчитываются из рангов узлов: множитель = 1 + sum(bonuses[key] * rank)",
+    "points_formula": "points_total(level) = points_per_level * (level - 1) + points_per_milestone * floor((level - 1) / points_every)"
+  }
+}

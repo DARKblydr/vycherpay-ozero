@@ -1,0 +1,843 @@
+{
+  "version": 1,
+  "meta": {
+    "game": "Вычерпай озеро",
+    "tree_version": 1,
+    "branch_count": 4,
+    "node_count": 48,
+    "rank_range": [
+      1,
+      3
+    ],
+    "level_gates": [
+      1,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110
+    ],
+    "points_full_tree": 216,
+    "branch_bonus_cap": 0.5,
+    "max_branch_bonus": 0.448,
+    "bonus_keys": {
+      "manual": "множитель объёма воды за ручной гребок",
+      "automation": "множитель пассивной откачки (л/с)",
+      "coins": "множитель получаемых монет",
+      "treasure": "множитель ценности и шанса находок",
+      "refill": "доля подавления подлива зоны",
+      "xp": "множитель получаемого опыта"
+    },
+    "design_note": "Бонусы аддитивны по рангам и складываются в один множитель (1 + сумма). Полная прокачка одной ветки даёт +0.417 к основному ключу и +0.031 ко второстепенному, всего +0.448 — в пределах 0.35–0.5. Ветка закрывается к уровню 110; на этом уровне доступно 119 очков, вся ветка стоит 54 очка, всё дерево (216 очков) закрывается к уровню 198."
+  },
+  "branches": [
+    {
+      "id": "dredge",
+      "title": "Вычерпывание",
+      "description": "Ручной ковш: объём воды за гребок и темп черпания. Второстепенный бонус ветки — опыт за работу руками.",
+      "bonus_key": "manual",
+      "node_count": 12,
+      "max_rank": 3,
+      "full_upgrade_cost": 54,
+      "full_bonus": {
+        "manual": 0.417,
+        "xp": 0.031
+      },
+      "level_gate_from": 1,
+      "level_gate_to": 110
+    },
+    {
+      "id": "automation",
+      "title": "Автоматизация",
+      "description": "Пассивная откачка: ведро, жёлоб, колесо, насос, комплекс. Второстепенный бонус ветки — подавление подлива.",
+      "bonus_key": "automation",
+      "node_count": 12,
+      "max_rank": 3,
+      "full_upgrade_cost": 54,
+      "full_bonus": {
+        "automation": 0.417,
+        "refill": 0.031
+      },
+      "level_gate_from": 1,
+      "level_gate_to": 110
+    },
+    {
+      "id": "economy",
+      "title": "Экономика",
+      "description": "Доход в монетах: заказы, продажи, находки на берегу. Второстепенный бонус ветки — опыт за сделки.",
+      "bonus_key": "coins",
+      "node_count": 12,
+      "max_rank": 3,
+      "full_upgrade_cost": 54,
+      "full_bonus": {
+        "coins": 0.417,
+        "xp": 0.031
+      },
+      "level_gate_from": 1,
+      "level_gate_to": 110
+    },
+    {
+      "id": "fortune",
+      "title": "Находки",
+      "description": "Сокровища и удача: шанс и ценность находок. Второстепенный бонус ветки — небольшая прибавка к монетам.",
+      "bonus_key": "treasure",
+      "node_count": 12,
+      "max_rank": 3,
+      "full_upgrade_cost": 54,
+      "full_bonus": {
+        "treasure": 0.417,
+        "coins": 0.031
+      },
+      "level_gate_from": 1,
+      "level_gate_to": 110
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dredge_firm_grip",
+      "branch": "dredge",
+      "title": "Крепкая хватка",
+      "description": "Ковш сидит в ладони как влитой: каждый гребок забирает на 1% больше воды.",
+      "max_rank": 1,
+      "cost": 1,
+      "required_level": 1,
+      "requires": [],
+      "bonuses": {
+        "manual": 0.01
+      }
+    },
+    {
+      "id": "dredge_wide_scoop",
+      "branch": "dredge",
+      "title": "Широкий черпак",
+      "description": "Широкий черпак цепляет больше ила и воды разом.",
+      "max_rank": 1,
+      "cost": 1,
+      "required_level": 10,
+      "requires": [
+        "dredge_firm_grip"
+      ],
+      "bonuses": {
+        "manual": 0.012
+      }
+    },
+    {
+      "id": "dredge_calloused_hands",
+      "branch": "dredge",
+      "title": "Мозолистые ладони",
+      "description": "Руки привыкли к работе: гребки не сбиваются, а опыт копится быстрее.",
+      "max_rank": 2,
+      "cost": 1,
+      "required_level": 20,
+      "requires": [
+        "dredge_firm_grip"
+      ],
+      "bonuses": {
+        "manual": 0.012,
+        "xp": 0.002
+      }
+    },
+    {
+      "id": "dredge_heavy_scoop",
+      "branch": "dredge",
+      "title": "Весомый гребок",
+      "description": "Замах идёт от плеча, а не от локтя, и воды в ковше заметно больше.",
+      "max_rank": 2,
+      "cost": 1,
+      "required_level": 30,
+      "requires": [
+        "dredge_wide_scoop"
+      ],
+      "bonuses": {
+        "manual": 0.013
+      }
+    },
+    {
+      "id": "dredge_true_swing",
+      "branch": "dredge",
+      "title": "Точный замах",
+      "description": "Ковш входит под нужным углом и почти не теряет воду на возврате.",
+      "max_rank": 2,
+      "cost": 1,
+      "required_level": 40,
+      "requires": [
+        "dredge_calloused_hands"
+      ],
+      "bonuses": {
+        "manual": 0.013
+      }
+    },
+    {
+      "id": "dredge_quick_return",
+      "branch": "dredge",
+      "title": "Быстрый возврат",
+      "description": "Короткая дуга обратно к трубе: меньше суеты между гребками.",
+      "max_rank": 2,
+      "cost": 2,
+      "required_level": 50,
+      "requires": [
+        "dredge_wide_scoop",
+        "dredge_calloused_hands"
+      ],
+      "bonuses": {
+        "manual": 0.014,
+        "xp": 0.003
+      }
+    },
+    {
+      "id": "dredge_double_dip",
+      "branch": "dredge",
+      "title": "Двойной зачерп",
+      "description": "Два движения на один цикл — и ковш успевает дважды.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 60,
+      "requires": [
+        "dredge_heavy_scoop"
+      ],
+      "bonuses": {
+        "manual": 0.015
+      }
+    },
+    {
+      "id": "dredge_strong_shoulder",
+      "branch": "dredge",
+      "title": "Сильное плечо",
+      "description": "Плечо держит нагрузку до самого дна, без остановок на отдых.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 70,
+      "requires": [
+        "dredge_true_swing"
+      ],
+      "bonuses": {
+        "manual": 0.015
+      }
+    },
+    {
+      "id": "dredge_scoop_master",
+      "branch": "dredge",
+      "title": "Мастер ковша",
+      "description": "Работаешь без лишних движений и видишь дно насквозь.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 80,
+      "requires": [
+        "dredge_quick_return"
+      ],
+      "bonuses": {
+        "manual": 0.016,
+        "xp": 0.003
+      }
+    },
+    {
+      "id": "dredge_dredger_dash",
+      "branch": "dredge",
+      "title": "Рывок черпальщика",
+      "description": "Короткий рывок в конце отлива добавляет лишний объём.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 90,
+      "requires": [
+        "dredge_double_dip",
+        "dredge_strong_shoulder"
+      ],
+      "bonuses": {
+        "manual": 0.016
+      }
+    },
+    {
+      "id": "dredge_legendary_scoop",
+      "branch": "dredge",
+      "title": "Легендарный ковш",
+      "description": "Клёпаный ковш старого мастера: лёгкий, а берёт как два обычных.",
+      "max_rank": 3,
+      "cost": 3,
+      "required_level": 100,
+      "requires": [
+        "dredge_scoop_master"
+      ],
+      "bonuses": {
+        "manual": 0.017
+      }
+    },
+    {
+      "id": "dredge_lake_lord",
+      "branch": "dredge",
+      "title": "Хозяин озера",
+      "description": "Озеро знает твою руку: каждый гребок — почти приговор воде.",
+      "max_rank": 3,
+      "cost": 3,
+      "required_level": 110,
+      "requires": [
+        "dredge_dredger_dash",
+        "dredge_legendary_scoop"
+      ],
+      "bonuses": {
+        "manual": 0.018,
+        "xp": 0.004
+      }
+    },
+    {
+      "id": "automation_oiled_pulleys",
+      "branch": "automation",
+      "title": "Смазанные шкивы",
+      "description": "Шкивы не скрипят и не тормозят линию откачки.",
+      "max_rank": 1,
+      "cost": 1,
+      "required_level": 1,
+      "requires": [],
+      "bonuses": {
+        "automation": 0.01
+      }
+    },
+    {
+      "id": "automation_even_draft",
+      "branch": "automation",
+      "title": "Ровная тяга",
+      "description": "Привод держит ровный ход без рывков и провалов.",
+      "max_rank": 1,
+      "cost": 1,
+      "required_level": 10,
+      "requires": [
+        "automation_oiled_pulleys"
+      ],
+      "bonuses": {
+        "automation": 0.012
+      }
+    },
+    {
+      "id": "automation_pump_mounts",
+      "branch": "automation",
+      "title": "Крепления насоса",
+      "description": "Насос не гуляет по раме: меньше вибрации, меньше потерь, и подлив досаждает слабее.",
+      "max_rank": 2,
+      "cost": 1,
+      "required_level": 20,
+      "requires": [
+        "automation_oiled_pulleys"
+      ],
+      "bonuses": {
+        "automation": 0.012,
+        "refill": 0.002
+      }
+    },
+    {
+      "id": "automation_fine_tuning",
+      "branch": "automation",
+      "title": "Точная настройка",
+      "description": "Зазоры выставлены по щели — механизмы работают в полную силу.",
+      "max_rank": 2,
+      "cost": 1,
+      "required_level": 30,
+      "requires": [
+        "automation_even_draft"
+      ],
+      "bonuses": {
+        "automation": 0.013
+      }
+    },
+    {
+      "id": "automation_copper_chute",
+      "branch": "automation",
+      "title": "Медный жёлоб",
+      "description": "Гладкий жёлоб отводит воду без завихрений и заторов.",
+      "max_rank": 2,
+      "cost": 1,
+      "required_level": 40,
+      "requires": [
+        "automation_pump_mounts"
+      ],
+      "bonuses": {
+        "automation": 0.013
+      }
+    },
+    {
+      "id": "automation_sealed_loop",
+      "branch": "automation",
+      "title": "Плотный контур",
+      "description": "Контур герметичен: ни протечек, ни лишнего притока в зону.",
+      "max_rank": 2,
+      "cost": 2,
+      "required_level": 50,
+      "requires": [
+        "automation_even_draft",
+        "automation_pump_mounts"
+      ],
+      "bonuses": {
+        "automation": 0.014,
+        "refill": 0.003
+      }
+    },
+    {
+      "id": "automation_gear_drive",
+      "branch": "automation",
+      "title": "Шестерённый привод",
+      "description": "Шестерни передают усилие почти без потерь.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 60,
+      "requires": [
+        "automation_fine_tuning"
+      ],
+      "bonuses": {
+        "automation": 0.015
+      }
+    },
+    {
+      "id": "automation_second_pump",
+      "branch": "automation",
+      "title": "Второй насос",
+      "description": "Два насоса в паре тянут больше, чем два по отдельности.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 70,
+      "requires": [
+        "automation_copper_chute"
+      ],
+      "bonuses": {
+        "automation": 0.015
+      }
+    },
+    {
+      "id": "automation_auto_discharge",
+      "branch": "automation",
+      "title": "Автоматический сброс",
+      "description": "Сброс отработанной воды идёт сам, без присмотра и подлив почти не возвращает её.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 80,
+      "requires": [
+        "automation_sealed_loop"
+      ],
+      "bonuses": {
+        "automation": 0.016,
+        "refill": 0.003
+      }
+    },
+    {
+      "id": "automation_turbine_cascade",
+      "branch": "automation",
+      "title": "Каскад турбин",
+      "description": "Турбины стоят каскадом: каждая работает на воде предыдущей.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 90,
+      "requires": [
+        "automation_gear_drive",
+        "automation_second_pump"
+      ],
+      "bonuses": {
+        "automation": 0.016
+      }
+    },
+    {
+      "id": "automation_pump_station",
+      "branch": "automation",
+      "title": "Помповая станция",
+      "description": "Станция качает круглосуточно и не просит отдыха.",
+      "max_rank": 3,
+      "cost": 3,
+      "required_level": 100,
+      "requires": [
+        "automation_auto_discharge"
+      ],
+      "bonuses": {
+        "automation": 0.017
+      }
+    },
+    {
+      "id": "automation_great_draining_machine",
+      "branch": "automation",
+      "title": "Великая машина осушения",
+      "description": "Целая машинерия вокруг озера: вода уходит, пока ты спишь.",
+      "max_rank": 3,
+      "cost": 3,
+      "required_level": 110,
+      "requires": [
+        "automation_turbine_cascade",
+        "automation_pump_station"
+      ],
+      "bonuses": {
+        "automation": 0.018,
+        "refill": 0.004
+      }
+    },
+    {
+      "id": "economy_dock_bargain",
+      "branch": "economy",
+      "title": "Торг у причала",
+      "description": "Умеешь продать улов подороже уже у первого мостка.",
+      "max_rank": 1,
+      "cost": 1,
+      "required_level": 1,
+      "requires": [],
+      "bonuses": {
+        "coins": 0.01
+      }
+    },
+    {
+      "id": "economy_fair_ledger",
+      "branch": "economy",
+      "title": "Правильный счёт",
+      "description": "Ни одна монета не теряется в расчётах.",
+      "max_rank": 1,
+      "cost": 1,
+      "required_level": 10,
+      "requires": [
+        "economy_dock_bargain"
+      ],
+      "bonuses": {
+        "coins": 0.012
+      }
+    },
+    {
+      "id": "economy_regular_buyer",
+      "branch": "economy",
+      "title": "Постоянный заказчик",
+      "description": "Покупатель возвращается, платит щедрее, а опыт от сделок идёт быстрее.",
+      "max_rank": 2,
+      "cost": 1,
+      "required_level": 20,
+      "requires": [
+        "economy_dock_bargain"
+      ],
+      "bonuses": {
+        "coins": 0.012,
+        "xp": 0.002
+      }
+    },
+    {
+      "id": "economy_firm_price",
+      "branch": "economy",
+      "title": "Твёрдая цена",
+      "description": "Не продешевишь даже в спешке.",
+      "max_rank": 2,
+      "cost": 1,
+      "required_level": 30,
+      "requires": [
+        "economy_fair_ledger"
+      ],
+      "bonuses": {
+        "coins": 0.013
+      }
+    },
+    {
+      "id": "economy_thrifty_owner",
+      "branch": "economy",
+      "title": "Бережливый хозяин",
+      "description": "Каждая монета знает своё место и работает на осушение.",
+      "max_rank": 2,
+      "cost": 1,
+      "required_level": 40,
+      "requires": [
+        "economy_regular_buyer"
+      ],
+      "bonuses": {
+        "coins": 0.013
+      }
+    },
+    {
+      "id": "economy_every_drop",
+      "branch": "economy",
+      "title": "Учёт каждой капли",
+      "description": "Считаешь литры и монеты на бумаге — и находишь лишнюю прибыль.",
+      "max_rank": 2,
+      "cost": 2,
+      "required_level": 50,
+      "requires": [
+        "economy_fair_ledger",
+        "economy_regular_buyer"
+      ],
+      "bonuses": {
+        "coins": 0.014,
+        "xp": 0.003
+      }
+    },
+    {
+      "id": "economy_city_contract",
+      "branch": "economy",
+      "title": "Городской подряд",
+      "description": "Город платит по контракту, а не по настроению.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 60,
+      "requires": [
+        "economy_firm_price"
+      ],
+      "bonuses": {
+        "coins": 0.015
+      }
+    },
+    {
+      "id": "economy_profitable_barter",
+      "branch": "economy",
+      "title": "Выгодный обмен",
+      "description": "Меняешь находки так, что выигрывают оба, а больше всех — ты.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 70,
+      "requires": [
+        "economy_thrifty_owner"
+      ],
+      "bonuses": {
+        "coins": 0.015
+      }
+    },
+    {
+      "id": "economy_trade_flair",
+      "branch": "economy",
+      "title": "Купская жилка",
+      "description": "Чуешь, где за товар дадут вдвое, и учишься на каждой сделке.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 80,
+      "requires": [
+        "economy_every_drop"
+      ],
+      "bonuses": {
+        "coins": 0.016,
+        "xp": 0.003
+      }
+    },
+    {
+      "id": "economy_mint",
+      "branch": "economy",
+      "title": "Монетный двор",
+      "description": "Своя чеканка: монеты приходят быстрее, чем тратятся.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 90,
+      "requires": [
+        "economy_city_contract",
+        "economy_profitable_barter"
+      ],
+      "bonuses": {
+        "coins": 0.016
+      }
+    },
+    {
+      "id": "economy_generous_patron",
+      "branch": "economy",
+      "title": "Богатый меценат",
+      "description": "Меценат оплачивает осушение и не торгуется.",
+      "max_rank": 3,
+      "cost": 3,
+      "required_level": 100,
+      "requires": [
+        "economy_trade_flair"
+      ],
+      "bonuses": {
+        "coins": 0.017
+      }
+    },
+    {
+      "id": "economy_golden_bottom",
+      "branch": "economy",
+      "title": "Золотое дно",
+      "description": "Дно озера кормит так, что счёт идёт на телеги монет.",
+      "max_rank": 3,
+      "cost": 3,
+      "required_level": 110,
+      "requires": [
+        "economy_mint",
+        "economy_generous_patron"
+      ],
+      "bonuses": {
+        "coins": 0.018,
+        "xp": 0.004
+      }
+    },
+    {
+      "id": "fortune_keen_eye",
+      "branch": "fortune",
+      "title": "Зоркий глаз",
+      "description": "Замечаешь блеск в иле раньше, чем он уйдёт в глубину.",
+      "max_rank": 1,
+      "cost": 1,
+      "required_level": 1,
+      "requires": [],
+      "bonuses": {
+        "treasure": 0.01
+      }
+    },
+    {
+      "id": "fortune_lucky_hand",
+      "branch": "fortune",
+      "title": "Лёгкая рука",
+      "description": "Находки сами идут в руки, а промахов почти нет.",
+      "max_rank": 1,
+      "cost": 1,
+      "required_level": 10,
+      "requires": [
+        "fortune_keen_eye"
+      ],
+      "bonuses": {
+        "treasure": 0.012
+      }
+    },
+    {
+      "id": "fortune_gleam_sense",
+      "branch": "fortune",
+      "title": "Чутьё на блеск",
+      "description": "По едва заметной ряби угадываешь, где лежит ценное, и выторговываешь больше.",
+      "max_rank": 2,
+      "cost": 1,
+      "required_level": 20,
+      "requires": [
+        "fortune_keen_eye"
+      ],
+      "bonuses": {
+        "treasure": 0.012,
+        "coins": 0.002
+      }
+    },
+    {
+      "id": "fortune_old_map",
+      "branch": "fortune",
+      "title": "Старая карта",
+      "description": "На карте отмечены места, где тонули лодки с грузом.",
+      "max_rank": 2,
+      "cost": 1,
+      "required_level": 30,
+      "requires": [
+        "fortune_lucky_hand"
+      ],
+      "bonuses": {
+        "treasure": 0.013
+      }
+    },
+    {
+      "id": "fortune_silt_sieve",
+      "branch": "fortune",
+      "title": "Сито для ила",
+      "description": "Сито не пропускает мелкие монеты и кольца.",
+      "max_rank": 2,
+      "cost": 1,
+      "required_level": 40,
+      "requires": [
+        "fortune_gleam_sense"
+      ],
+      "bonuses": {
+        "treasure": 0.013
+      }
+    },
+    {
+      "id": "fortune_diver_tales",
+      "branch": "fortune",
+      "title": "Байка бывалого ныряльщика",
+      "description": "Рассказы старика подсказывают, где искать, и умудряют на будущее.",
+      "max_rank": 2,
+      "cost": 2,
+      "required_level": 50,
+      "requires": [
+        "fortune_lucky_hand",
+        "fortune_gleam_sense"
+      ],
+      "bonuses": {
+        "treasure": 0.014,
+        "coins": 0.003
+      }
+    },
+    {
+      "id": "fortune_grappling_hook",
+      "branch": "fortune",
+      "title": "Крюк-кошка",
+      "description": "Достаёшь то, что руками не взять.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 60,
+      "requires": [
+        "fortune_old_map"
+      ],
+      "bonuses": {
+        "treasure": 0.015
+      }
+    },
+    {
+      "id": "fortune_snag_cache",
+      "branch": "fortune",
+      "title": "Тайник под корягой",
+      "description": "Знаешь, где прятались от лихих людей тяжёлые тайники.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 70,
+      "requires": [
+        "fortune_silt_sieve"
+      ],
+      "bonuses": {
+        "treasure": 0.015
+      }
+    },
+    {
+      "id": "fortune_prospector_compass",
+      "branch": "fortune",
+      "title": "Компас старателя",
+      "description": "Стрелка дрожит у металла — и ты уже копаешь, а мелочь сдаёшь с выгодой.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 80,
+      "requires": [
+        "fortune_diver_tales"
+      ],
+      "bonuses": {
+        "treasure": 0.016,
+        "coins": 0.003
+      }
+    },
+    {
+      "id": "fortune_sunken_chest",
+      "branch": "fortune",
+      "title": "Сундук на дне",
+      "description": "Тяжёлый сундук поднимаешь целиком, а не по горсти.",
+      "max_rank": 3,
+      "cost": 2,
+      "required_level": 90,
+      "requires": [
+        "fortune_grappling_hook",
+        "fortune_snag_cache"
+      ],
+      "bonuses": {
+        "treasure": 0.016
+      }
+    },
+    {
+      "id": "fortune_drowned_city_vault",
+      "branch": "fortune",
+      "title": "Кладовая затонувшего города",
+      "description": "Под водой остался целый склад — и ты знаешь вход.",
+      "max_rank": 3,
+      "cost": 3,
+      "required_level": 100,
+      "requires": [
+        "fortune_prospector_compass"
+      ],
+      "bonuses": {
+        "treasure": 0.017
+      }
+    },
+    {
+      "id": "fortune_lake_treasury",
+      "branch": "fortune",
+      "title": "Сокровищница озера",
+      "description": "Озеро отдаёт главное: всё, что копило века, теперь твоё.",
+      "max_rank": 3,
+      "cost": 3,
+      "required_level": 110,
+      "requires": [
+        "fortune_sunken_chest",
+        "fortune_drowned_city_vault"
+      ],
+      "bonuses": {
+        "treasure": 0.018,
+        "coins": 0.004
+      }
+    }
+  ]
+}

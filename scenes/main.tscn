@@ -1,0 +1,42 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="Script" path="res://scripts/lake.gd" id="2_lake"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="3_player"]
+[ext_resource type="Script" path="res://scripts/shop_building.gd" id="4_shop"]
+[ext_resource type="Script" path="res://scripts/water_pipe.gd" id="5_pipe"]
+[ext_resource type="Script" path="res://scripts/beach_decor.gd" id="6_beach"]
+[ext_resource type="Script" path="res://scripts/city_pipeline.gd" id="7_city"]
+[ext_resource type="Script" path="res://scripts/event_system.gd" id="8_events"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="Lake" type="Node3D" parent="."]
+script = ExtResource("2_lake")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, 26)
+script = ExtResource("3_player")
+
+[node name="ShopBuilding" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 29)
+script = ExtResource("4_shop")
+
+[node name="WaterPipe" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22.5)
+script = ExtResource("5_pipe")
+
+[node name="BeachDecor" type="Node3D" parent="."]
+script = ExtResource("6_beach")
+
+[node name="CityPipeline" type="Node3D" parent="."]
+script = ExtResource("7_city")
+
+[node name="EventSystem" type="Node" parent="."]
+script = ExtResource("8_events")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.25
+shadow_enabled = true

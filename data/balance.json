@@ -1,0 +1,238 @@
+{
+    "meta": {
+        "version": 1,
+        "balance_version": 2,
+        "currency": "монеты",
+        "game": "Вычерпай озеро",
+        "engine": "Godot 4",
+        "iteration_1_reads": [
+            "lake.zones",
+            "manual"
+        ],
+        "design_targets": {
+            "manual_lps": 67.7,
+            "manual_lpm": 4062,
+            "seconds_to_empty_shallows_manual": 180,
+            "seconds_to_empty_deep_manual": 640,
+            "seconds_to_empty_abyss_manual": 2550,
+            "coins_per_shallows_clear": 148,
+            "coins_per_deep_clear": 590,
+            "coins_per_abyss_clear": 2065,
+            "first_upgrades_minutes": [
+                3,
+                6
+            ],
+            "full_automation_lps": 560.0
+        }
+    },
+    "lake": {
+        "starting_zone": "shallows",
+        "zones": [
+            {
+                "id": "shallows",
+                "title": "Отмель",
+                "description": "Тёплое мелководье у берега: дно видно, находки лежат прямо в иле.",
+                "capacity_liters": 12000,
+                "depth_m": 6.0,
+                "surface_y": 0.0,
+                "floor_y": -6.0,
+                "refill_lps": 0.6,
+                "unlock_cost": 0,
+                "treasure_coin_mult": 1.0
+            },
+            {
+                "id": "deep",
+                "title": "Глубина",
+                "description": "Тёмный свал с холодными ключами: вода прибывает заметно быстрее.",
+                "capacity_liters": 42000,
+                "depth_m": 11.0,
+                "surface_y": 0.0,
+                "floor_y": -11.0,
+                "refill_lps": 2.4,
+                "unlock_cost": 2500,
+                "treasure_coin_mult": 4.0
+            },
+            {
+                "id": "abyss",
+                "title": "Бездна",
+                "description": "Провал без дна: подлив идёт из глубинных ключей, находки — самые дорогие.",
+                "capacity_liters": 150000,
+                "depth_m": 18.0,
+                "surface_y": 0.0,
+                "floor_y": -18.0,
+                "refill_lps": 9.0,
+                "unlock_cost": 12000,
+                "treasure_coin_mult": 14.0
+            }
+        ]
+    },
+    "manual": {
+        "scoop_base_liters": 36.4,
+        "cooldown_sec": 0.6,
+        "crit_chance": 0.05,
+        "crit_mult": 3.0
+    },
+    "upgrades": {
+        "scoop_power": {
+            "id": "scoop_power",
+            "title": "Крепкий ковш",
+            "description": "Каждый уровень увеличивает забор воды за один ковш на 12% от базы: с 40 до 232 литров на 40-м уровне.",
+            "base_cost": 60,
+            "growth": 1.13,
+            "max_level": 40,
+            "effect_per_level": 0.12,
+            "effect_unit": "литров за ковш",
+            "effect_mode": "percent_multiplier",
+            "branch": 1
+        },
+        "bucket_volume": {
+            "id": "bucket_volume",
+            "title": "Ёмкость ведра",
+            "description": "Каждый уровень добавляет 10% к объёму воды, который механизмы забирают за один ход: на 40-м уровне в 5 раз больше.",
+            "base_cost": 60,
+            "growth": 1.13,
+            "max_level": 40,
+            "effect_per_level": 0.1,
+            "effect_unit": "объём ёмкости",
+            "effect_mode": "percent_multiplier",
+            "branch": 2
+        },
+        "automation": {
+            "id": "automation",
+            "title": "Система откачки",
+            "description": "Каждый уровень ускоряет все механизмы на 8%: с 81.8 до 560 литров в секунду на 33-м уровне. Ёмкость ведра дополнительно умножает откачку на 2% за уровень.",
+            "base_cost": 120,
+            "growth": 1.15,
+            "max_level": 33,
+            "effect_per_level": 0.08,
+            "effect_unit": "литров/сек",
+            "effect_mode": "percent_multiplier",
+            "branch": 3
+        },
+        "refill_defense": {
+            "id": "refill_defense",
+            "title": "Гидроизоляция дна",
+            "description": "Каждый уровень перекрывает 8% подлива зоны: на 13-м уровне вода не прибавляется вовсе.",
+            "base_cost": 60,
+            "growth": 1.12,
+            "max_level": 13,
+            "effect_per_level": 0.08,
+            "effect_unit": "доля подавления подлива",
+            "effect_mode": "additive_fraction",
+            "branch": 4
+        },
+        "loot_bonus": {
+            "id": "loot_bonus",
+            "title": "Опытный ныряльщик",
+            "description": "Каждый уровень повышает шанс редкой находки на 3%: на 25-м уровне шанс редкого и легендарного трофея выше на 75%.",
+            "base_cost": 120,
+            "growth": 1.12,
+            "max_level": 25,
+            "effect_per_level": 0.015,
+            "effect_unit": "шанс редкой находки",
+            "effect_mode": "percent_multiplier",
+            "branch": 5
+        }
+    },
+    "treasures": {
+        "thresholds": [
+            0.75,
+            0.5,
+            0.25,
+            0.1,
+            0.0
+        ],
+        "tiers": [
+            {
+                "id": "common",
+                "title": "Обычная находка",
+                "description": "Ржавое ведро, монеты в иле, обломок весла.",
+                "coin_min": 6,
+                "coin_max": 14,
+                "weight": 70
+            },
+            {
+                "id": "rare",
+                "title": "Редкая находка",
+                "description": "Кованый сундук с монетами, латунный компас, серебряная пряжка.",
+                "coin_min": 30,
+                "coin_max": 60,
+                "weight": 25
+            },
+            {
+                "id": "legendary",
+                "title": "Легендарная находка",
+                "description": "Затонувший ларец, золотая чаша, реликвия старого мельника.",
+                "coin_min": 150,
+                "coin_max": 300,
+                "weight": 5
+            }
+        ]
+    },
+    "automation": {
+        "mechanisms": [
+            {
+                "id": "bucket",
+                "title": "Ведро на блоке",
+                "description": "Простейший подъёмник: тянет воду малыми порциями.",
+                "unlock_cost": 250,
+                "lps_base": 0.8
+            },
+            {
+                "id": "chute",
+                "title": "Желоб",
+                "description": "Самотёчный жёлоб отводит воду от кромки.",
+                "unlock_cost": 600,
+                "lps_base": 2.0
+            },
+            {
+                "id": "water_wheel",
+                "title": "Водяное колесо",
+                "description": "Колесо крутится остатками воды и качает само себя.",
+                "unlock_cost": 1500,
+                "lps_base": 6.0
+            },
+            {
+                "id": "pump",
+                "title": "Насос",
+                "description": "Ручной насос с приводом от колеса.",
+                "unlock_cost": 4000,
+                "lps_base": 18.0
+            },
+            {
+                "id": "pump_complex",
+                "title": "Помповый комплекс",
+                "description": "Каскад насосов, который осушает провал без участия игрока.",
+                "unlock_cost": 12000,
+                "lps_base": 55.0
+            }
+        ]
+    },
+    "prestige": {
+        "multiplier_per_lake": 0.25,
+        "biomes": [
+            "Мель",
+            "Глубина",
+            "Бездна"
+        ]
+    },
+    "loot": {
+        "magnet_radius_m": 3.0,
+        "marker_chance": 0.08
+    },
+    "design_targets": {
+        "manual_lps": 67.7,
+        "manual_lpm": 4062,
+        "seconds_to_empty_shallows_manual": 180,
+        "seconds_to_empty_deep_manual": 640,
+        "seconds_to_empty_abyss_manual": 2550,
+        "coins_per_shallows_clear": 148,
+        "coins_per_deep_clear": 590,
+        "coins_per_abyss_clear": 2065,
+        "first_upgrades_minutes": [
+            3,
+            6
+        ],
+        "full_automation_lps": 560.0
+    }
+}

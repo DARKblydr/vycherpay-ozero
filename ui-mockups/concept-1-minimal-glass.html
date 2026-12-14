@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+body { background: #6fa9c3; }
+.glass { position: absolute; left: 28px; top: 28px; width: 310px; padding: 18px 18px 16px; border: 1px solid rgba(165, 226, 241, .34); border-radius: 16px; background: linear-gradient(145deg, rgba(7, 23, 30, .84), rgba(7, 22, 28, .68)); box-shadow: 0 18px 40px rgba(4, 15, 20, .25); backdrop-filter: blur(12px); }
+.eyebrow { display: flex; justify-content: space-between; align-items: center; color: #85b9c6; font-size: 10px; letter-spacing: 1.5px; }
+.live { color: #73dfb0; font-size: 10px; letter-spacing: .7px; }
+h1 { margin: 12px 0 0; font-size: 18px; font-weight: 600; color: #edf9fa; letter-spacing: .1px; }
+.liters { margin-top: 9px; font-size: 43px; line-height: 1; font-weight: 300; letter-spacing: -1.4px; color: #f2fbfa; }
+.liters small { font-size: 16px; margin-left: 4px; color: #b6dbe2; letter-spacing: 0; }
+.sub { margin-top: 4px; font-size: 11px; color: #88aeb7; }
+.bar { height: 5px; margin-top: 12px; border-radius: 99px; background: rgba(178, 225, 234, .17); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 21%; border-radius: inherit; background: linear-gradient(90deg, #62d9eb, #b5f5f4); box-shadow: 0 0 14px rgba(98, 217, 235, .48); }
+.divider { height: 1px; margin: 15px 0 12px; background: rgba(172, 218, 228, .13); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.stats label { display: block; font-size: 9px; letter-spacing: 1.15px; color: #789ba4; }
+.stats b { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; color: #e5f4f5; }
+.stats b em { font-style: normal; color: #77d8e6; }
+.foot { display: flex; justify-content: space-between; margin-top: 15px; font-size: 10px; color: #8db4bd; }
+.foot span:last-child { color: #e6c06c; }
+.topright { position: absolute; right: 28px; top: 28px; display: flex; gap: 8px; }
+.chip { padding: 9px 13px; border: 1px solid rgba(191, 230, 237, .25); border-radius: 10px; background: rgba(7, 22, 28, .56); color: #d8edef; font-size: 11px; letter-spacing: .4px; box-shadow: 0 8px 20px rgba(3, 12, 16, .15); }
+.combo { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); display: flex; align-items: center; gap: 13px; padding: 8px 14px; border: 1px solid rgba(178, 231, 238, .25); border-radius: 99px; background: rgba(5, 19, 25, .58); backdrop-filter: blur(8px); }
+.combo .streak { font-size: 10px; letter-spacing: 1.2px; color: #80b4bf; }
+.combo strong { font-size: 16px; font-weight: 500; color: #def7f7; }
+.ability { position: absolute; left: 28px; bottom: 28px; width: 224px; padding: 10px 12px; border: 1px solid rgba(178, 228, 238, .21); border-radius: 12px; background: rgba(5, 18, 24, .65); }
+.ability .row { display: flex; justify-content: space-between; font-size: 10px; color: #88b7c2; letter-spacing: .4px; }
+.ability .row b { color: #caeef1; font-weight: 500; }
+.ability .track { height: 4px; margin-top: 8px; border-radius: 99px; background: rgba(160, 217, 229, .15); }
+.ability .track i { display: block; width: 24%; height: 100%; border-radius: inherit; background: #d4bc71; }
+.contract { position: absolute; right: 28px; bottom: 28px; width: 236px; padding: 12px 14px; border: 1px solid rgba(221, 190, 115, .3); border-radius: 12px; background: rgba(7, 22, 27, .7); }
+.contract .k { font-size: 9px; letter-spacing: 1.1px; color: #a98e5a; }
+.contract .t { margin-top: 5px; font-size: 12px; color: #f1e4c3; }
+.contract .p { margin-top: 8px; height: 3px; border-radius: 99px; background: rgba(237, 208, 143, .16); }
+.contract .p i { display: block; height: 100%; width: 30%; background: #d6b568; border-radius: inherit; }
+.contract .n { margin-top: 5px; font-size: 9px; color: #9aa8a6; }
+.hint { left: auto; right: 28px; transform: none; color: rgba(244, 251, 249, .76); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="scene"><div class="sun"></div><div class="hill"></div><div class="hill two"></div><div class="water"></div><div class="shore"></div><div class="pipe"></div><div class="tree a"></div><div class="tree b"></div><div class="tree c"></div><div class="grain"></div></div>
+<div class="crosshair"></div>
+<div class="glass">
+  <div class="eyebrow"><span>ОЗЕРО 12 / 50</span><span class="live">● АКТИВНО</span></div>
+  <h1>Каменный карьер</h1>
+  <div class="liters">5 902 <small>л</small></div>
+  <div class="sub">осталось до дна</div>
+  <div class="bar"><i></i></div>
+  <div class="divider"></div>
+  <div class="stats">
+    <div><label>ГЛУБИНА</label><b>5,1 м</b></div>
+    <div><label>МОНЕТЫ</label><b>1 154</b></div>
+    <div><label>ВЕДРО</label><b>204 / 204</b></div>
+    <div><label>НАХОДКИ</label><b>0 <em>/ 6</em></b></div>
+  </div>
+  <div class="foot"><span>Автооткачка 317 л/с</span><span>+21% воды</span></div>
+</div>
+<div class="topright"><div class="chip">II</div><div class="chip">Магазин · B</div></div>
+<div class="combo"><span class="streak">СЕРИЯ</span><strong>×1,0</strong><span style="color:#7ba1aa;font-size:10px">ЗОЛОТОЙ КОВШ · 4/10</span></div>
+<div class="ability"><div class="row"><span>ШТОРМОВОЙ СБРОС</span><b>24%</b></div><div class="track"><i></i></div></div>
+<div class="contract"><div class="k">КОНТРАКТ ГОРОДА</div><div class="t">Клад на поверхности</div><div class="p"><i></i></div><div class="n">0 / 2 находки · +200 монет</div></div>
+<div class="hint">WASD — ходьба &nbsp;·&nbsp; ЛКМ — черпать &nbsp;·&nbsp; E — слив</div>
+</body>
+</html>

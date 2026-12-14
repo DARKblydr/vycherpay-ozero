@@ -1,0 +1,92 @@
+{
+  "formula": "round(100.0 * pow(level, 2.5) * pow(1.0 + level / 250.0, 2.0))",
+  "max_level": 99999,
+  "xp_per_liter": 10.0,
+  "levels": [
+    {
+      "level": 1,
+      "xp_to_next": 101,
+      "cumulative_xp": 101.0,
+      "minutes_at_67_lps": 0.002512437810945274,
+      "minutes_at_450_lps": 0.0003740740740740741
+    },
+    {
+      "level": 2,
+      "xp_to_next": 575,
+      "cumulative_xp": 676.0,
+      "minutes_at_67_lps": 0.01681592039800995,
+      "minutes_at_450_lps": 0.0025037037037037037
+    },
+    {
+      "level": 5,
+      "xp_to_next": 5816,
+      "cumulative_xp": 11391.0,
+      "minutes_at_67_lps": 0.28335820895522384,
+      "minutes_at_450_lps": 0.042188888888888894
+    },
+    {
+      "level": 10,
+      "xp_to_next": 34203,
+      "cumulative_xp": 113901.0,
+      "minutes_at_67_lps": 2.833358208955224,
+      "minutes_at_450_lps": 0.42185555555555554
+    },
+    {
+      "level": 25,
+      "xp_to_next": 378125,
+      "cumulative_xp": 2786014.0,
+      "minutes_at_67_lps": 69.30383084577115,
+      "minutes_at_450_lps": 10.31857037037037
+    },
+    {
+      "level": 50,
+      "xp_to_next": 2545584,
+      "cumulative_xp": 35038196.0,
+      "minutes_at_67_lps": 871.5969154228856,
+      "minutes_at_450_lps": 129.7710962962963
+    },
+    {
+      "level": 100,
+      "xp_to_next": 19600000,
+      "cumulative_xp": 502433143.0,
+      "minutes_at_67_lps": 12498.336890547263,
+      "minutes_at_450_lps": 1860.8634925925924
+    },
+    {
+      "level": 250,
+      "xp_to_next": 395284708,
+      "cumulative_xp": 22728761454.0,
+      "minutes_at_67_lps": 565392.0759701492,
+      "minutes_at_450_lps": 84180.59797777777
+    },
+    {
+      "level": 500,
+      "xp_to_next": 5031152949,
+      "cumulative_xp": 534109265997.0,
+      "minutes_at_67_lps": 13286300.149179105,
+      "minutes_at_450_lps": 1978182.4666555556
+    },
+    {
+      "level": 1000,
+      "xp_to_next": 79056941504,
+      "cumulative_xp": 15764243529410.0,
+      "minutes_at_67_lps": 392145361.4281094,
+      "minutes_at_450_lps": 58386087.14596296
+    }
+  ],
+  "tree": {
+    "nodes": 48,
+    "branches": 4,
+    "max_rank_cost": 216,
+    "reachable": 48,
+    "unreachable": [],
+    "points_at_50": 53,
+    "points_at_110": 119,
+    "points_at_198": 216
+  },
+  "notes": [
+    "XP(L) считается во float64; на L=99999 опыт не начисляется.",
+    "Время — только активное вычерпывание, без магазина и событий.",
+    "Один узел стоит cost очков за каждый ранг; очки за уровни и каждые 10 уровней."
+  ]
+}
